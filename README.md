@@ -1,6 +1,14 @@
-# namecheap-cli
+# Namecheap CLI: domains and DNS records from your terminal
 
-A fast, ergonomic Rust-based command-line interface (CLI) for [Namecheap](https://www.namecheap.com/) to manage domains, DNS records, and account settings.
+[![Namecheap CLI: domains and DNS records from your terminal](docs/og-image.png)](https://spacecorps.github.io/namecheap-cli/)
+
+[![CI](https://github.com/SpaceCorps/namecheap-cli/actions/workflows/ci.yml/badge.svg)](https://github.com/SpaceCorps/namecheap-cli/actions/workflows/ci.yml)
+[![Docs](https://img.shields.io/badge/docs-online-success)](https://spacecorps.github.io/namecheap-cli/)
+[![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
+
+**Namecheap CLI** (`namecheap-cli`) is a command-line client for the [Namecheap](https://www.namecheap.com/) API. Check domain availability, list your domains, manage DNS records and switch nameservers from a shell or a script, with JSON output when you need it. Written in Rust.
+
+[Install](#installation) · [Authentication](#setup--authentication) · [Commands](#usage) · [Documentation](https://spacecorps.github.io/namecheap-cli/) · [AI agent guide](https://spacecorps.github.io/namecheap-cli/llms.txt)
 
 ## Features
 
@@ -10,22 +18,25 @@ A fast, ergonomic Rust-based command-line interface (CLI) for [Namecheap](https:
   - List host records (A, AAAA, CNAME, TXT, MX, etc.).
   - Add and delete DNS host records.
   - Switch between Namecheap BasicDNS and custom nameservers.
-- **Credential & Config Management**: Store credentials securely in local configuration or supply them via environment variables or CLI flags.
+- **Credential & Config Management**: Save credentials in a local config file (`namecheap/config.json` in your user config directory, plain JSON) or supply them through environment variables or CLI flags.
 - **IP Detection Utility**: Quick helper command (`namecheap-cli ip`) to detect your public IP address for Namecheap API IP whitelisting.
 - **Scripting & Automation Ready**: Output any command formatted as structured JSON with `--json`.
 
 ## Installation
 
-### Prerequisites
-- [Rust](https://www.rust-lang.org/) (1.80+ recommended)
+You need [Rust](https://www.rust-lang.org/tools/install). Install straight from GitHub:
 
-### Build from Source
+```bash
+cargo install --git https://github.com/SpaceCorps/namecheap-cli
+```
+
+Or build from a clone; the binary ends up at `target/release/namecheap-cli`:
+
 ```bash
 git clone https://github.com/SpaceCorps/namecheap-cli.git
 cd namecheap-cli
 cargo build --release
 ```
-The binary will be located at `target/release/namecheap-cli`.
 
 ## Setup & Authentication
 
@@ -89,13 +100,13 @@ namecheap-cli domains info example.com
 namecheap-cli dns list example.com
 
 # Add an A record
-namecheap-cli dns add example.com --name "@" --type "A" --address "192.0.2.1" --ttl 1800
+namecheap-cli dns add example.com --name "@" --record-type "A" --address "192.0.2.1" --ttl 1800
 
 # Add a CNAME record
-namecheap-cli dns add example.com --name "www" --type "CNAME" --address "example.com."
+namecheap-cli dns add example.com --name "www" --record-type "CNAME" --address "example.com."
 
 # Delete a record
-namecheap-cli dns delete example.com --name "www" --type "CNAME"
+namecheap-cli dns delete example.com --name "www" --record-type "CNAME"
 
 # Point to custom nameservers (Cloudflare, Route53, etc.)
 namecheap-cli dns set-custom example.com --nameservers "ns1.example.com,ns2.example.com"
@@ -109,6 +120,17 @@ To test commands against the Namecheap Sandbox API, pass the `--sandbox` flag or
 ```bash
 namecheap-cli --sandbox domains check sandbox-test-123.com
 ```
+
+## More SpaceCorps tools
+
+| Tool | What it does |
+|:---|:---|
+| [Cloudflare CLI](https://github.com/SpaceCorps/Cloudflare-Cli) | DNS, zones, page rules and cache purge on the Cloudflare v4 API. |
+| [Spaceship CLI](https://github.com/SpaceCorps/Spaceship-Cli) | Domains, DNS and hosting at the Spaceship registrar. |
+| [Loopia CLI](https://github.com/SpaceCorps/Loopia-Cli) | Domains, subdomains, DNS records and billing over Loopia's XML-RPC API. |
+| [Sliplane CLI](https://github.com/SpaceCorps/Sliplane-Cli) | Deploy and manage services on Sliplane cloud hosting. |
+
+See [all SpaceCorps repositories](https://github.com/SpaceCorps). Built by [SpaceCorps](https://spacecorps.tech), the team behind the [Space3d](https://github.com/SpaceCorps/Space3d) game engine and the space MMO [SpaceCorps 2027](https://play.spacecorps.tech/).
 
 ## License
 
